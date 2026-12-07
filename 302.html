@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>درايف نجد | تأجير سيارات في السعودية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alyamama:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #060B17;
+      --bg-elevated: #0D162B;
+      --bg-card: #111D38;
+      --bg-input: #091021;
+      --primary: #1D63ED;
+      --primary-hover: #2E75FF;
+      --primary-soft: rgba(29, 99, 237, 0.16);
+      --accent: #E0B13A;
+      --accent-soft: rgba(224, 177, 58, 0.14);
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(59, 130, 246, 0.35);
+      --shadow-card: 0 14px 32px rgba(2, 6, 23, 0.45);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Alyamama', 'Cairo', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Riyal SVG Symbol */
+    .sar-icon {
+      display: inline-block;
+      width: 1.05em;
+      height: 1.05em;
+      vertical-align: -0.14em;
+      flex-shrink: 0;
+    }
+
+    .price-row .sar-icon {
+      width: 0.95em;
+      height: 0.95em;
+      margin-right: 0.15rem;
+    }
+
+    /* Header & Mobile Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(6, 11, 23, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1E40AF, var(--primary));
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(29, 99, 237, 0.3);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #60A5FA;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--primary), #1548B8);
+      color: #FFFFFF !important;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      box-shadow: 0 6px 18px rgba(29, 99, 237, 0.28);
+    }
+
+    .nav-cta:hover {
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      font-family: inherit;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(6, 11, 23, 0.92) 0%, rgba(13, 27, 62, 0.82) 55%, rgba(6, 11, 23, 0.94) 100%),
+        url('https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQNofVG5d_2fvbKbWgSwsx5GaHg1wCgDCIem4a7bVAX-NX8h2AzpuknckknHS28sFcR6mty50xMskxd294') center/cover no-repeat;
+      padding: clamp(4rem, 9vw, 6.5rem) 1.25rem clamp(6rem, 11vw, 8.2rem);
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(224, 177, 58, 0.45);
+      color: #FDE68A;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: clamp(0.78rem, 1.8vw, 0.88rem);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.8vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+      color: #CBD5E1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Search Card */
+    .search-wrap {
+      max-width: 1160px;
+      margin: -4.2rem auto 4rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    .search-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.15rem, 3vw, 1.85rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #CBD5E1;
+      margin-bottom: 0.45rem;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      outline: none;
+      border-color: var(--primary-hover);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #1548B8);
+      color: #FFFFFF;
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      padding: 0.84rem 1.25rem;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--primary-soft);
+      color: #93C5FD;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      padding: 0.55rem 1rem;
+    }
+
+    .btn-ghost:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .btn-cancel {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+    }
+
+    .btn-cancel:hover {
+      background: rgba(148, 163, 184, 0.22);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1240px;
+      margin: 0 auto clamp(3.5rem, 7vw, 5.2rem);
+      padding: 0 1.25rem;
+    }
+
+    .sec-head {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.55rem, 3.4vw, 2.2rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 0.45rem;
+    }
+
+    .sec-head p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: clamp(0.92rem, 1.9vw, 1rem);
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.52rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      border-color: #60A5FA;
+      color: #FFFFFF;
+    }
+
+    /* Fleet Grid */
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .car-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+    }
+
+    .car-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0F1A33;
+      overflow: hidden;
+    }
+
+    .car-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .car-badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(6, 11, 23, 0.85);
+      border: 1px solid rgba(224, 177, 58, 0.5);
+      color: #FDE68A;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .car-content {
+      padding: 1.25rem 1.35rem 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .car-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 0.65rem;
+    }
+
+    .car-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #CBD5E1;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .car-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .price-row small {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Hubs */
+    .hubs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .hub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hub-card h3 {
+      font-size: 1.05rem;
+      color: #60A5FA;
+      margin-bottom: 0.4rem;
+    }
+
+    .hub-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Requirements */
+    .rules-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+
+    .rule-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93C5FD;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+    }
+
+    .rule-item h4 {
+      font-size: 1rem;
+      color: #FFFFFF;
+      margin-bottom: 0.25rem;
+    }
+
+    .rule-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 250;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 490px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.65rem;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-card h3 {
+      font-size: 1.25rem;
+      color: #FFFFFF;
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-summary {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      margin: 1rem 0 1.15rem;
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: #E2E8F0;
+    }
+
+    .total-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: #FDE68A;
+      font-weight: 800;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.3rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #040811;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 3rem 1.25rem 1.6rem;
+    }
+
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    footer h4 {
+      color: #FFFFFF;
+      margin-bottom: 0.75rem;
+      font-size: 1.02rem;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 0.45rem;
+      font-size: 0.9rem;
+    }
+
+    .team-strip {
+      max-width: 1240px;
+      margin: 0 auto 1.35rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .team-heading {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #93C5FD;
+      margin-bottom: 0.65rem;
+    }
+
+    .team-names {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .team-chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .section-code {
+      margin-top: 0.75rem;
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid rgba(224, 177, 58, 0.45);
+      color: #FDE68A;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .footer-bottom {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .search-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .fleet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hubs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem 1.25rem 1.25rem;
+        gap: 0.85rem;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-cta {
+        text-align: center;
+      }
+      .rules-box,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .search-grid,
+      .fleet-grid,
+      .hubs-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .search-wrap {
+        margin-top: -3rem;
+      }
+      .modal-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable Saudi Riyal SVG Symbol -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="icon-sar" viewBox="0 0 24 24" fill="none">
+      <path d="M7 4v13.5M11 3v13M4.5 14.5l14-3.5M4.5 18.5l14-3.5M14 7.5c2.2 0 4 1.5 4 3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-badge">ن</div>
+        <div>درايف <span>نجد</span></div>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#fleet">الأسطول</a></li>
+        <li><a href="#hubs">فروع المملكة</a></li>
+        <li><a href="#rules">شروط الاستئجار</a></li>
+        <li><a href="#search" class="nav-cta">احجز سيارتك</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="pill">تأمين شامل • فروع ومطارات المملكة 24/7</div>
+      <h1>تنقّل في المملكة بأناقة وأمان</h1>
+      <p>سيارات محدّدة باسمها وموديلها وفئتها لكل مشوار؛ من كامري نص فل 2020 وسوناتا وألتيما إلى سيارات الدفع الرباعي.</p>
+    </div>
+  </section>
+
+  <div class="search-wrap" id="search">
+    <div class="search-card">
+      <form id="searchForm" class="search-grid">
+        <div class="field">
+          <label for="pickupCity">موقع الاستلام</label>
+          <select id="pickupCity" required>
+            <option value="الدمام - مطار الملك فهد (DMM)">الدمام - مطار الملك فهد (DMM)</option>
+            <option value="الخبر - الكورنيش">الخبر - الكورنيش</option>
+            <option value="الرياض - مطار الملك خالد (RUH)">الرياض - مطار الملك خالد (RUH)</option>
+            <option value="جدة - مطار الملك عبدالعزيز (JED)">جدة - مطار الملك عبدالعزيز (JED)</option>
+            <option value="العلا - مطار العلا الدولي (ULH)">العلا - مطار العلا الدولي (ULH)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="startDate">تاريخ الاستلام</label>
+          <input type="date" id="startDate" required />
+        </div>
+        <div class="field">
+          <label for="endDate">تاريخ التسليم</label>
+          <input type="date" id="endDate" required />
+        </div>
+        <div class="field">
+          <button type="submit" class="btn btn-primary">عرض السيارات المتاحة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="section" id="fleet">
+    <div class="sec-head">
+      <h2>أسطول السيارات بالاسم والموديل</h2>
+      <p>كل مركبة معروضة باسمها وفئتها وموديلها وصورتها المطابقة لسهولة الاختيار.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-category="all">الكل</button>
+      <button class="filter-btn" data-category="sedan">سيدان</button>
+      <button class="filter-btn" data-category="suv">دفع رباعي</button>
+    </div>
+
+    <div class="fleet-grid" id="fleetGrid"></div>
+  </section>
+
+  <section class="section" id="hubs">
+    <div class="sec-head">
+      <h2>مواقع الاستلام في السعودية</h2>
+      <p>فروع في المطارات والمدن الرئيسية مع إمكانية التسليم بين المدن.</p>
+    </div>
+    <div class="hubs-grid">
+      <div class="hub-card">
+        <h3>الدمام والخبر</h3>
+        <p>مطار الملك فهد الدولي، كورنيش الخبر، والجبيل على مدار الساعة.</p>
+      </div>
+      <div class="hub-card">
+        <h3>الرياض والمنطقة الوسطى</h3>
+        <p>صالات مطار الملك خالد، العليا، والحي المالي (KAFD).</p>
+      </div>
+      <div class="hub-card">
+        <h3>جدة ومكة المكرمة</h3>
+        <p>مطار الملك عبدالعزيز، الكورنيش، ونقاط قرب قطار الحرمين.</p>
+      </div>
+      <div class="hub-card">
+        <h3>العلا والشمال الغربي</h3>
+        <p>مركبات دفع رباعي للرحلات البرية وزيارة المعالم التاريخية.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rules">
+    <div class="sec-head">
+      <h2>متطلبات الاستئجار</h2>
+      <p>إجراءات ميسّرة وفق الضوابط المرورية المعتمدة في المملكة.</p>
+    </div>
+    <div class="rules-box">
+      <div class="rule-item">
+        <div class="rule-num">1</div>
+        <div>
+          <h4>الهوية أو الجواز</h4>
+          <p>الهوية الوطنية للمواطنين، الإقامة السارية للمقيمين، أو جواز السفر مع ختم الدخول للزوار.</p>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">2</div>
+        <div>
+          <h4>رخصة القيادة</h4>
+          <p>سارية لمدة لا تقل عن 6 أشهر؛ تُقبل الرخص العربية والإنجليزية مباشرة، أو الدولية لغيرها.</p>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">3</div>
+        <div>
+          <h4>العمر ووسيلة الدفع</h4>
+          <p>العمر 21 سنة فأكثر (25 سنة للفئات الفاخرة والكبيرة) مع بطاقة مدى أو ائتمان باسم المستأجر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">تأكيد طلب الحجز</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem;">ملخص الحجز التقديري شامل ضريبة القيمة المضافة 15%.</p>
+      <div class="modal-summary" id="summaryBox"></div>
+      <div class="field" style="margin-bottom: 0.85rem;">
+        <label for="customerName">الاسم الكامل (كما في الهوية / الجواز)</label>
+        <input type="text" id="customerName" placeholder="مثال: بندر السبيعي" />
+      </div>
+      <div class="field">
+        <label for="customerPhone">رقم الجوال</label>
+        <input type="tel" id="customerPhone" placeholder="05XXXXXXXX" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" id="closeBtn" style="flex: 1;">إلغاء</button>
+        <button type="button" class="btn btn-primary" id="confirmBtn" style="flex: 2;">تأكيد الحجز</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>درايف نجد</h4>
+        <p style="font-size: 0.9rem;">منصة نموذجية لتأجير السيارات في المملكة العربية السعودية بتصميم ليلي وأسعار واضحة.</p>
+      </div>
+      <div>
+        <h4>أبرز الوجهات</h4>
+        <ul>
+          <li>تأجير سيارات الدمام والخبر</li>
+          <li>تأجير سيارات الرياض</li>
+          <li>تأجير سيارات جدة</li>
+          <li>سيارات دفع رباعي العلا</li>
+        </ul>
+      </div>
+      <div>
+        <h4>الدعم والطوارئ</h4>
+        <ul>
+          <li>المساعدة على الطريق: 920000000</li>
+          <li>حوادث المركبات (نجم): 920000560</li>
+          <li>info@najddrive.sa</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="team-strip">
+      <div class="team-heading">إعداد وتنفيذ</div>
+      <div class="team-names">
+        <span class="team-chip">ممدوح الدماري</span>
+        <span class="team-chip">مساعد الدوسري</span>
+        <span class="team-chip">مؤيد الغامدي</span>
+      </div>
+      <div class="section-code">رقم الشعبة: 302</div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 درايف نجد لتأجير السيارات — جميع الأسعار بالريال السعودي</span>
+      <svg class="sar-icon" aria-label="ريال سعودي"><use href="#icon-sar"></use></svg>
+      <span>شاملة الضريبة.</span>
+    </div>
+  </footer>
+
+  <script>
+    const vehicles = [
+      {
+        id: 1,
+        name: "كامري نص فل 2020",
+        category: "sedan",
+        badge: "نص فل • 2020",
+        price: 185,
+        seats: "5 ركاب",
+        gear: "أوتوماتيك",
+        fuel: "بنزين",
+        img: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcSko2--qVfX7xNzB3wxnftdfOWHCOZy7N5rkkFfBSn08SpMC9xW4NIY8ito7pQmTve2AFrulf-2WosaZTI"
+      },
+      {
+        id: 2,
+        name: "سوناتا نص فل 2021",
+        category: "sedan",
+        badge: "نص فل • 2021",
+        price: 175,
+        seats: "5 ركاب",
+        gear: "أوتوماتيك",
+        fuel: "بنزين",
+        img: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcT6Sn5xG2pPDKgmefLcRXoQ0HPKq0c-fg2YL6-6IsLhD81n3xJ307_9mEtmZY1oZuV2m94QSXV4K_rMqKc"
+      },
+      {
+        id: 3,
+        name: "ألتيما نص فل 2021",
+        category: "sedan",
+        badge: "نص فل • 2021",
+        price: 170,
+        seats: "5 ركاب",
+        gear: "أوتوماتيك",
+        fuel: "بنزين",
+        img: "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTp4fcWo0h8gcBm3oF5zZXimBk_3RP2qj0S71416RRHhYTe3ucOhmaPnHPNqBsW1BPjWd5uFbv4Ol2rGL4"
+      },
+      {
+        id: 4,
+        name: "فورتشنر 4x4 2022",
+        category: "suv",
+        badge: "دفع رباعي • 2022",
+        price: 330,
+        seats: "7 ركاب",
+        gear: "أوتوماتيك",
+        fuel: "بنزين",
+        img: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcT3SSkkIdMzK9FnlLXTf0q_YiTn6p9ZjW_UnxyBPTwF093n0Nv3i4OPzl5glsZBe39SERqp8qErx-VIf4I"
+      }
+    ];
+
+    const sarBadge = `<svg class="sar-icon" aria-label="ريال سعودي"><use href="#icon-sar"></use></svg>`;
+
+    const fleetGrid = document.getElementById("fleetGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("bookingModal");
+    const summaryBox = document.getElementById("summaryBox");
+    const startInput = document.getElementById("startDate");
+    const endInput = document.getElementById("endDate");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const expanded = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(expanded));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const now = new Date();
+    const tomorrow = new Date(now);
+    tomorrow.setDate(now.getDate() + 1);
+    const fourDaysLater = new Date(now);
+    fourDaysLater.setDate(now.getDate() + 4);
+
+    startInput.value = tomorrow.toISOString().split("T")[0];
+    endInput.value = fourDaysLater.toISOString().split("T")[0];
+
+    let activeVehicle = null;
+
+    function getRentalDays() {
+      const d1 = new Date(startInput.value);
+      const d2 = new Date(endInput.value);
+      const days = Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+      return days > 0 ? days : 1;
+    }
+
+    function renderVehicles(category = "all") {
+      fleetGrid.innerHTML = "";
+      const list = category === "all"
+        ? vehicles
+        : vehicles.filter(v => v.category === category);
+
+      list.forEach(car => {
+        const el = document.createElement("article");
+        el.className = "car-card";
+        el.innerHTML = `
+          <div class="car-thumb">
+            <img src="${car.img}" alt="${car.name}" loading="lazy" />
+            <span class="car-badge">${car.badge}</span>
+          </div>
+          <div class="car-content">
+            <h3 class="car-name">${car.name}</h3>
+            <div class="car-specs">
+              <span class="spec-pill">${car.seats}</span>
+              <span class="spec-pill">${car.gear}</span>
+              <span class="spec-pill">${car.fuel}</span>
+            </div>
+            <div class="car-footer">
+              <div class="price-row">
+                <span>${car.price}</span>
+                ${sarBadge}
+                <small>/ اليوم</small>
+              </div>
+              <button type="button" class="btn btn-ghost" onclick="openModal(${car.id})">احجز الآن</button>
+            </div>
+          </div>
+        `;
+        fleetGrid.appendChild(el);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderVehicles(btn.dataset.category);
+      });
+    });
+
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("fleet").scrollIntoView({ behavior: "smooth" });
+    });
+
+    window.openModal = function(id) {
+      activeVehicle = vehicles.find(v => v.id === id);
+      const days = getRentalDays();
+      const total = activeVehicle.price * days;
+      const city = document.getElementById("pickupCity").value;
+
+      summaryBox.innerHTML = `
+        <div><strong>السيارة:</strong> ${activeVehicle.name}</div>
+        <div><strong>موقع الاستلام:</strong> ${city}</div>
+        <div><strong>المدة:</strong> ${days} يوم (${startInput.value} إلى ${endInput.value})</div>
+        <div><strong>الإجمالي التقديري:</strong> <span class="total-inline">${total} ${sarBadge}</span> (شامل الضريبة)</div>
+      `;
+      modal.classList.add("open");
+    };
+
+    document.getElementById("closeBtn").addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.getElementById("confirmBtn").addEventListener("click", () => {
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      if (!name || !phone) {
+        alert("يرجى إدخال الاسم الكامل ورقم الجوال.");
+        return;
+      }
+      alert(`شكراً لك يا ${name}، تم تسجيل طلب حجز (${activeVehicle.name}) وسنتواصل معك على ${phone}.`);
+      modal.classList.remove("open");
+    });
+
+    renderVehicles();
+  </script>
+</body>
+</html>
